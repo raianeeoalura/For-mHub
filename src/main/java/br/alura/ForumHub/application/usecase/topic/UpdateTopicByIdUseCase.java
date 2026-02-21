@@ -1,10 +1,11 @@
 package br.alura.ForumHub.application.usecase.topic;
 
+import java.util.List;
 import java.util.UUID;
 
+import br.alura.ForumHub.application.usecase.topic.validator.TopicValidator;
 import org.springframework.stereotype.Service;
 
-import br.alura.ForumHub.application.exception.InactiveResourceException;
 import br.alura.ForumHub.application.exception.NotAllowedResourceException;
 import br.alura.ForumHub.application.exception.ResourceNotFoundException;
 import br.alura.ForumHub.application.exception.UserNotFoundException;
@@ -19,6 +20,7 @@ public class UpdateTopicByIdUseCase {
 
   private final TopicRepository topicRepository;
   private final UserRepository userRepository;
+  private final List<TopicValidator> topicValidators;
 
   public static record UpdateTopicRequest(
       String topicId,
@@ -41,15 +43,9 @@ public class UpdateTopicByIdUseCase {
     var author = userRepository.findById(authorId)
         .orElseThrow(UserNotFoundException::new);
 
-    if (!author.isActive()) {
-      throw new InactiveResourceException(author.getUsername().getValue());
-    }
+    topicValidators.forEach(v -> v.validate(topic, author));
 
-    if (!topic.getIsActive()) {
-      throw new InactiveResourceException(topic.getSlug().getValue());
-    }
-
-    if (request.title() != null || !request.title().isBlank()) {
+    if (!request.title().isBlank()) {
       topic.setTitle(request.title.trim());
     }
 
