@@ -3,9 +3,8 @@ package br.alura.ForumHub.application.usecase.topic;
 import java.util.List;
 import java.util.UUID;
 
-import org.springframework.stereotype.Service;
-
 import br.alura.ForumHub.application.exception.ResourceNotFoundException;
+import br.alura.ForumHub.application.usecase.UseCase;
 import br.alura.ForumHub.domain.entity.Answer;
 import br.alura.ForumHub.domain.repository.AnswerRepository;
 import br.alura.ForumHub.domain.repository.TopicRepository;
@@ -13,7 +12,7 @@ import br.alura.ForumHub.domain.valueobject.TopicWithAnswers;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
-@Service
+@UseCase
 @RequiredArgsConstructor
 @Transactional
 public class GetTopicWithAnswersUseCase {

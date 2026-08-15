@@ -2,13 +2,12 @@ package br.alura.ForumHub.application.usecase.topic;
 
 import java.util.List;
 
+import br.alura.ForumHub.application.usecase.UseCase;
 import br.alura.ForumHub.domain.entity.Topic;
-import org.springframework.stereotype.Service;
-
 import br.alura.ForumHub.domain.repository.TopicRepository;
 import lombok.RequiredArgsConstructor;
 
-@Service
+@UseCase
 @RequiredArgsConstructor
 public class GetTopicsUseCase {
   public final static int DEFAULT_PAGE = 0;
@@ -16,7 +15,7 @@ public class GetTopicsUseCase {
 
   private final TopicRepository topicRepository;
 
-    public static record GetTopicsUseCaseRequest(int page, int size) {
+  public static record GetTopicsUseCaseRequest(int page, int size) {
   }
 
   public List<Topic> execute() {

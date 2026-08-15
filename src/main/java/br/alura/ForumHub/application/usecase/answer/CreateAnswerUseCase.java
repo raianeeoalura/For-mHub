@@ -2,11 +2,10 @@ package br.alura.ForumHub.application.usecase.answer;
 
 import java.util.UUID;
 
-import org.springframework.stereotype.Service;
-
 import br.alura.ForumHub.application.exception.InactiveResourceException;
 import br.alura.ForumHub.application.exception.ResourceNotFoundException;
 import br.alura.ForumHub.application.exception.UserNotFoundException;
+import br.alura.ForumHub.application.usecase.UseCase;
 import br.alura.ForumHub.domain.entity.Answer;
 import br.alura.ForumHub.domain.entity.Topic;
 import br.alura.ForumHub.domain.entity.User;
@@ -14,7 +13,7 @@ import br.alura.ForumHub.domain.repository.AnswerRepository;
 import br.alura.ForumHub.domain.repository.TopicRepository;
 import br.alura.ForumHub.domain.repository.UserRepository;
 
-@Service
+@UseCase
 public class CreateAnswerUseCase {
 
   private final AnswerRepository answerRepository;

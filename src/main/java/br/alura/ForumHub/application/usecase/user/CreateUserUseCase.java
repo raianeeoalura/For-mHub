@@ -1,15 +1,14 @@
 package br.alura.ForumHub.application.usecase.user;
 
-import org.springframework.stereotype.Service;
-
 import br.alura.ForumHub.application.cryptography.HashGenerator;
 import br.alura.ForumHub.application.exception.UserAlreadyExistsException;
+import br.alura.ForumHub.application.usecase.UseCase;
 import br.alura.ForumHub.domain.entity.User;
 import br.alura.ForumHub.domain.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 
-@Service
 @RequiredArgsConstructor
+@UseCase
 public class CreateUserUseCase {
 
   private final UserRepository userRepository;

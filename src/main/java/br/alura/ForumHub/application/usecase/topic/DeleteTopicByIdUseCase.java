@@ -3,17 +3,16 @@ package br.alura.ForumHub.application.usecase.topic;
 import java.util.List;
 import java.util.UUID;
 
-import br.alura.ForumHub.application.usecase.topic.validator.TopicValidator;
-import org.springframework.stereotype.Service;
-
 import br.alura.ForumHub.application.exception.NotAllowedResourceException;
 import br.alura.ForumHub.application.exception.ResourceNotFoundException;
 import br.alura.ForumHub.application.exception.UserNotFoundException;
+import br.alura.ForumHub.application.usecase.UseCase;
+import br.alura.ForumHub.application.usecase.topic.validator.TopicValidator;
 import br.alura.ForumHub.domain.repository.TopicRepository;
 import br.alura.ForumHub.domain.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 
-@Service
+@UseCase
 @RequiredArgsConstructor
 public class DeleteTopicByIdUseCase {
 
